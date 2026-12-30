@@ -19,7 +19,15 @@ This is a Windows app around [NVIDIA NOCA](https://github.com/NVIDIA/NOCA), the 
 
 ## Install
 
-You need Windows 11, [Docker Desktop](https://www.docker.com/products/docker-desktop/), Python 3.12 or newer, [Rust](https://rustup.rs) and Google Chrome.
+You need Windows 11, [Docker Desktop](https://www.docker.com/products/docker-desktop/), Python 3.12 or newer and Google Chrome.
+
+**Ready-made app:** download the zip from [Releases](https://github.com/amanullahmd/noca-desktop/releases), unpack it, and run this in its folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
+```
+
+**From the source code:** you also need [Rust](https://rustup.rs).
 
 ```powershell
 git clone https://github.com/amanullahmd/noca-desktop.git
@@ -27,7 +35,7 @@ cd noca-desktop
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 ```
 
-The script downloads NVIDIA's controllers, checks their checksums, creates your own passwords and builds the app.
+The script downloads NVIDIA's controllers, checks their checksums, creates your own passwords and, for a git clone, builds the app.
 
 Then save an API key as a Windows user variable, for example `ANTHROPIC_API_KEY` or `NVIDIA_API_KEY`: search for "environment variables" in the Start menu. Open NOCA from the Start menu.
 

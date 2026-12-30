@@ -1,5 +1,5 @@
 # Installs NOCA on this laptop. Safe to run again: it skips what is already there.
-# Needs Docker Desktop, Python 3.12+, Rust (https://rustup.rs) and Google Chrome.
+# Needs Docker Desktop, Python 3.12+ and Google Chrome. A git clone also needs Rust (https://rustup.rs).
 param([switch]$SkipApp)
 $ErrorActionPreference = 'Stop'
 $root = Split-Path $PSScriptRoot
@@ -37,7 +37,8 @@ foreach ($s in @(@('secrets', 'desktop'), @('windows\secrets', 'host.docker.inte
 }
 
 Invoke-Checked { python -m pip install -q -r requirements.txt }
-if (-not $SkipApp) {
+# The release zip already contains NOCA.exe; a git clone builds it.
+if (-not $SkipApp -and ((Test-Path .git) -or -not (Test-Path NOCA.exe))) {
     Invoke-Checked { cargo build --release --manifest-path app\Cargo.toml --target-dir app\target }
     Copy-Item app\target\release\noca-desktop.exe NOCA.exe -Force
 }
