@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>NOCA desktop</title>
+<style>html,body,#s{margin:0;height:100%;background:#0d0f16;overflow:hidden}p{color:#a9afc3;font:15px "Segoe UI",sans-serif;position:absolute;inset:0;display:grid;place-items:center;margin:0}</style></head>
+<body><div id="s"></div><p id="m">Connecting to the screen</p>
+<script type="module">
+import RFB from './core/rfb.js';
+const password = decodeURIComponent(location.hash.slice(1)), m = document.getElementById('m');
+let rfb, control = false;
+function connect() {
+  rfb = new RFB(document.getElementById('s'), `ws://${location.host}/websockify`, { credentials: { password } });
+  rfb.scaleViewport = true; rfb.viewOnly = !control; rfb.background = '#0d0f16';
+  rfb.addEventListener('connect', () => m.style.display = 'none');
+  rfb.addEventListener('disconnect', () => { m.style.display = ''; m.textContent = 'Connecting again'; setTimeout(connect, 2000); });
+}
+addEventListener('message', e => { if (e.source === parent && typeof e.data?.control === 'boolean') { control = e.data.control; if (rfb) { rfb.viewOnly = !control; if (control) rfb.focus(); } } });
+connect();
+</script></body></html>

@@ -1,0 +1,11 @@
+state_dir = "/var/lib/noca"
+
+# Used only by AI tasks. Lite mode needs no model and no key.
+# The key is typed in by you at run time; it is never saved here.
+[models.default]
+model = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+base_url = "https://integrate.api.nvidia.com/v1"
+
+[services]
+base_host = "host.docker.internal"
+ca_file = "/config/ca.pem"

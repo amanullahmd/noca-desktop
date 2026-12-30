@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>NOCA</title><link rel="stylesheet" href="app.css"></head>
+<body>
+<aside>
+  <header>
+    <strong class="brand">NOCA</strong><button class="quiet small" popovertarget="services"><span id="smallService"></span></button><span class="space"></span>
+    <button class="quiet" popovertarget="history">History</button>
+    <button id="fresh" class="quiet" title="Ctrl+N">New chat</button>
+  </header>
+  <p id="smallState" role="status"></p>
+  <section id="log" aria-live="polite"></section>
+  <section class="composer">
+    <div id="voice">
+      <button id="mic" aria-pressed="false" aria-label="Microphone"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+      <span id="heard" role="status"></span><i class="bars"><b></b><b></b><b></b><b></b><b></b></i>
+      <select id="mode" aria-label="When NOCA asks"><option value="ask">Ask first</option><option value="bypass">Bypass</option></select>
+      <button class="quiet icon" popovertarget="voiceSettings" aria-label="Voice settings"><svg viewBox="0 0 24 24"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg></button>
+    </div>
+    <form id="form">
+      <textarea id="query" rows="1" placeholder="Or type a task" aria-label="Task"></textarea>
+      <button id="send" class="round" aria-label="Start task" title="Start task (Enter)"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <button id="stop" type="button" class="round" aria-label="Stop task" title="Stop (Ctrl+.)" hidden><svg viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2"/></svg></button>
+    </form>
+  </section>
+</aside>
+<main>
+  <header>
+    <i class="dot" id="dot"></i><span id="state" role="status">Connecting</span><span class="space"></span>
+    <button id="screenStop" class="danger" title="Ctrl+." hidden>Stop NOCA</button>
+    <button id="control" class="quiet" aria-pressed="false" hidden>Take control</button>
+    <button id="wide" class="quiet">Bigger screen</button>
+    <button id="power" class="quiet" hidden>Turn off</button>
+    <button class="service" popovertarget="services"><span id="serviceName">AI</span><svg viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></svg></button>
+  </header>
+  <div id="stage">
+    <div id="stageText"><i class="spin"></i><p></p><button id="turnOn" class="main" hidden>Turn on</button></div>
+    <iframe id="view" title="NOCA's computer, live" hidden></iframe>
+  </div>
+</main>
+
+<div id="history" popover><h2>History</h2><div id="chats"></div><p id="noChats">Your tasks will appear here.</p><button id="clear" class="outline">Clear history</button></div>
+<div id="voiceSettings" popover><h2>Voice</h2>
+  <label class="line">Read answers aloud<input id="aloud" type="checkbox" role="switch"></label>
+  <label class="line">I speak<select id="lang"><option value="en">English</option><option value="de">German</option><option value="bn">Bangla</option></select></label>
+  <p>“Hey Noca” is recognised on this laptop. Your voice is never saved.</p></div>
+<div id="services" popover>
+  <div id="serviceList" role="radiogroup" aria-label="AI model"></div><p id="unavailable"></p><p id="note" role="status"></p>
+  <h2>NOCA works on</h2>
+  <div class="segment"><label><input type="radio" name="place" value="server"><span>My server</span></label><label><input type="radio" name="place" value="laptop"><span>Local desktop</span></label><label><input type="radio" name="place" value="windows"><span>My Windows</span></label></div>
+  <p id="placeNote" hidden>You can switch this when the task is finished.</p>
+</div>
+<dialog id="bypassAsk"><h2>Turn on Bypass?</h2><p>NOCA then clicks, types and runs commands without asking. A misheard command or a bad web page could delete or send something. In “My Windows” this affects your real files.</p><p>It turns off again when you close the app. Stop always works.</p>
+  <div class="row"><button id="bypassNo" class="outline">Keep asking</button><button id="bypassYes" class="danger">Turn on Bypass</button></div></dialog>
+<template id="welcome"><div class="empty"><h1>Say “Hey Noca”</h1><p>Then say what you need. NOCA does it and asks before it changes something.</p>
+  <button class="example">Open example.com and tell me what it says</button>
+  <button class="example">Write a short poem about the sea in the text editor</button>
+  <button class="example">Which programs are open right now?</button></div></template>
+<script src="rules.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,4 @@
+downloads/*
+!downloads/noca-controllers-linux-x86_64-v0.0.2.tar.gz
+!downloads/controller-checksums.txt
+secrets

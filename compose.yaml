@@ -1,0 +1,41 @@
+name: nvidia-noca
+services:
+  desktop:
+    build: { context: ., dockerfile: desktop/Dockerfile }
+    image: nvidia-noca-desktop:v0.0.2
+    hostname: desktop
+    ports: ["127.0.0.1:6080:6080"]   # viewer only, this laptop only
+    volumes: ["./secrets:/secrets:ro", "./desktop/viewer.html:/usr/share/novnc/viewer.html:ro"]
+    shm_size: 512m
+    mem_limit: 2500m
+    cpus: 4
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+  agent: &agent
+    image: ghcr.io/nvidia/noca@sha256:b72c5ddfa7b297011f1c03fcdd43031c3ace462cb6cf85ee9b65a001ecd6596f
+    entrypoint: [python3, /app/warm.py]
+    init: true
+    read_only: true
+    tmpfs: ["/tmp"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    ports: ["127.0.0.1:6082:6082"]
+    volumes:
+      - ./agent:/app:ro
+      - ./agent.toml:/config/agent.toml:ro
+      - ./secrets/ca.pem:/config/ca.pem:ro
+      - ./secrets/service-token:/config/service-token:ro
+      - state:/var/lib/noca
+  # "My Windows" mode: the same agent, but it controls this laptop. Always runs on the laptop itself.
+  agent-windows:
+    <<: *agent
+    profiles: [windows]
+    ports: ["127.0.0.1:6083:6082"]
+    volumes:
+      - ./agent:/app:ro
+      - ./windows/agent.toml:/config/agent.toml:ro
+      - ./windows/secrets/ca.pem:/config/ca.pem:ro
+      - ./windows/secrets/service-token:/config/service-token:ro
+      - state-windows:/var/lib/noca
+volumes: { state: {}, state-windows: {} }

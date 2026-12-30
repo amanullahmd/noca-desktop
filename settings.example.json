@@ -1,0 +1,5 @@
+{
+  "where": "laptop",
+  "ssh_host": "my-server",
+  "folder": "noca"
+}

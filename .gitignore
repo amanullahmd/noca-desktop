@@ -1,0 +1,18 @@
+# Private: keys, passwords, own settings
+secrets/
+.env*
+!.env.example
+*.pem
+*.key
+providers.json
+settings.json
+app-tasks.json
+# Downloaded or built
+downloads/
+windows/controllers/
+app/target/
+app/gen/
+NOCA.exe
+*.log
+__pycache__/
+.pytest_cache/
