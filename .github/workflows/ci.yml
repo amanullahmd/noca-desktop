@@ -35,6 +35,16 @@ jobs:
       - run: bash -n server/noca.sh && sh -n scripts/make-secrets.sh && bash -n desktop/entrypoint.sh && bash -n desktop/session.sh
       - run: docker compose --profile windows config -q && docker compose -f compose.yaml -f server/compose.server.yaml config -q
 
+  lint:
+    name: Code check
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
+        with: { workspaces: app }
+      - run: cargo clippy --locked --manifest-path app/Cargo.toml -- -D warnings
+
   app:
     name: Windows app
     runs-on: windows-latest
@@ -43,7 +53,6 @@ jobs:
         with: { persist-credentials: false }
       - uses: Swatinem/rust-cache@2201cc584a476d1b508be977bbe4b7d1c7a52e9c # v2.9.3
         with: { workspaces: app }
-      - run: cargo clippy --release --locked --manifest-path app/Cargo.toml -- -D warnings
       - run: cargo build --release --locked --manifest-path app/Cargo.toml
       - run: Copy-Item app/target/release/noca-desktop.exe NOCA.exe
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -52,7 +61,7 @@ jobs:
   release:
     name: Release
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [secrets, test, app]
+    needs: [secrets, test, lint, app]
     runs-on: windows-latest
     permissions: { contents: write }
     steps:
